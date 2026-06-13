@@ -1,0 +1,5 @@
+cloud_id    = "b1gxxxxxxxxxxxxxxxxx"
+folder_id   = "b1gxxxxxxxxxxxxxxxxx"
+zone        = "ru-central1-a"
+environment = "dev"
+subnet_cidr = "10.10.0.0/24"
