@@ -1,0 +1,51 @@
+# CI/CD пайплайн для Terraform с удалённым state в S3-совместимом хранилище.
+# Секреты (ключи доступа, токены) задаются в GitLab CI/CD Variables как masked/protected,
+# а не хранятся в репозитории.
+
+stages:
+  - validate
+  - plan
+  - apply
+
+image:
+  name: hashicorp/terraform:1.9
+  entrypoint: [""]
+
+variables:
+  TF_ROOT: "${CI_PROJECT_DIR}/Task2"
+  # Креды для backend "s3" и провайдера передаются через CI/CD Variables:
+  #   AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY  — статический ключ сервисного аккаунта
+  #   YC_TOKEN / YC_SERVICE_ACCOUNT_KEY_FILE    — доступ к Yandex Cloud
+  TF_IN_AUTOMATION: "true"
+
+cache:
+  key: "${CI_COMMIT_REF_SLUG}"
+  paths:
+    - ${TF_ROOT}/.terraform
+
+before_script:
+  - cd "${TF_ROOT}"
+  - terraform init -input=false
+
+validate:
+  stage: validate
+  script:
+    - terraform fmt -check -recursive
+    - terraform validate
+
+plan:
+  stage: plan
+  script:
+    - terraform plan -input=false -var-file=dev.tfvars -out=tfplan
+  artifacts:
+    paths:
+      - ${TF_ROOT}/tfplan
+    expire_in: 1 day
+
+apply:
+  stage: apply
+  script:
+    - terraform apply -input=false -auto-approve tfplan
+  when: manual            # apply только по кнопке (ручное подтверждение)
+  only:
+    - main
