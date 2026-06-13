@@ -12,7 +12,7 @@ image:
   entrypoint: [""]
 
 variables:
-  TF_ROOT: "${CI_PROJECT_DIR}/Task2Advanced"
+  TF_ROOT: "${CI_PROJECT_DIR}/Task2"
   # Креды для backend "s3" и провайдера передаются через CI/CD Variables:
   #   AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY  — статический ключ сервисного аккаунта
   #   YC_TOKEN / YC_SERVICE_ACCOUNT_KEY_FILE    — доступ к Yandex Cloud

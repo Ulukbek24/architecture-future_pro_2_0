@@ -7,7 +7,7 @@
 ## Структура
 
 ```
-Task1Advanced/
+Task1/
 ├── modules/
 │   └── vm/
 │       ├── main.tf        # диск + ВМ + сетевой интерфейс

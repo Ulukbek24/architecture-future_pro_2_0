@@ -47,7 +47,7 @@
 ## Локальный прогон
 
 ```bash
-cd Task2Advanced
+cd Task2
 export AWS_ACCESS_KEY_ID=...      # ключ сервисного аккаунта
 export AWS_SECRET_ACCESS_KEY=...
 export YC_TOKEN=...
